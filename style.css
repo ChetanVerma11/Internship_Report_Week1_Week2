@@ -1,0 +1,116 @@
+/* ---------- Colour scheme & base ---------- */
+:root {
+  --primary: #4f46e5;  --primary-dark: #3730a3;  --accent: #ec4899;
+  --bg: #f8fafc;  --card-bg: #ffffff;  --text: #1e293b;  --muted: #64748b;
+  --radius: 12px;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+h2 { font-size: 1.9rem; color: var(--primary); margin-bottom: 1rem; }
+section { max-width: 1100px; margin: 0 auto; padding: 4rem 1.5rem; }
+
+/* ---------- Header & navigation ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 2rem;
+  background: var(--primary); color: #fff;
+  box-shadow: var(--shadow);
+}
+.logo { font-size: 1.5rem; }
+.logo span { color: #fbcfe8; }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-weight: 600;
+  padding-bottom: 4px; border-bottom: 2px solid transparent;
+  transition: border-color 0.3s, color 0.3s;
+}
+.nav-links a:hover { color: #fbcfe8; border-color: #fbcfe8; }
+
+/* ---------- Buttons (hover effect) ---------- */
+.btn {
+  display: inline-block; padding: 0.7rem 1.6rem;
+  background: var(--accent); color: #fff;
+  border: none; border-radius: 50px;
+  font-family: inherit; font-size: 1rem; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+}
+
+/* ---------- About ---------- */
+.about { display: flex; align-items: center; gap: 3rem; }
+.avatar {
+  width: 200px; height: 200px; object-fit: cover;
+  border-radius: 50%; border: 5px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+.about-text p { margin-bottom: 1.5rem; color: var(--muted); }
+
+/* ---------- Skills ---------- */
+.skill-list { display: flex; flex-wrap: wrap; gap: 0.8rem; list-style: none; }
+.skill-list li {
+  background: var(--card-bg); color: var(--primary);
+  padding: 0.5rem 1.2rem; border: 2px solid var(--primary);
+  border-radius: 50px; font-weight: 600;
+  transition: background 0.3s, color 0.3s;
+}
+.skill-list li:hover { background: var(--primary); color: #fff; }
+
+/* ---------- Projects: Flexbox cards ---------- */
+.card-container { display: flex; gap: 1.5rem; }
+.card {
+  flex: 1;
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden; padding-bottom: 1.5rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15); }
+.card img { width: 100%; height: auto; display: block; }
+.card h3, .card p, .card .btn { margin: 1rem 1.2rem 0; }
+.card p { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Contact form ---------- */
+.contact form {
+  display: flex; flex-direction: column; max-width: 600px;
+  background: var(--card-bg); padding: 2rem;
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.contact label { font-weight: 600; margin: 0.8rem 0 0.3rem; }
+.contact input, .contact textarea {
+  padding: 0.8rem; border: 2px solid #cbd5e1; border-radius: 8px;
+  font-family: inherit; font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.contact input:focus, .contact textarea:focus {
+  outline: none; border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+.contact .btn { margin-top: 1.5rem; align-self: flex-start; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  text-align: center; padding: 1.5rem;
+  background: var(--text); color: #cbd5e1; font-size: 0.9rem;
+}
+
+/* ---------- Responsive: tablet & phone ---------- */
+@media (max-width: 768px) {
+  .site-header { flex-direction: column; gap: 0.5rem; padding: 1rem; }
+  .nav-links { gap: 1rem; }
+  .about { flex-direction: column; text-align: center; gap: 1.5rem; }
+  .card-container { flex-direction: column; }
+  section { padding: 3rem 1rem; }
+  .contact form { padding: 1.2rem; }
+}
